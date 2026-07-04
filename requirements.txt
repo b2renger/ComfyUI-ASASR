@@ -1,0 +1,4 @@
+# Native ComfyUI-ASASR needs nothing beyond what ComfyUI already ships
+# (torch, safetensors, einops are all present in ComfyUI's python).
+# safetensors is listed only for completeness.
+safetensors

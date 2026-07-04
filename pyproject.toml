@@ -1,0 +1,17 @@
+[project]
+name = "comfyui-asasr"
+description = "FLUX.1-dev super-resolution (ASASR) as native ComfyUI nodes — OminiControl 'sr' conditioning with condition-branch-only SR/DPO LoRAs, plus color-fix. No diffusers pipeline."
+version = "2.0.0"
+license = { text = "CC-BY-NC-4.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "safetensors",
+]
+
+[project.urls]
+Repository = "https://github.com/wafer-bob/ASASR"
+
+[tool.comfy]
+DisplayName = "ComfyUI-ASASR"
+PublisherId = ""
+includes = []

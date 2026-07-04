@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.safetensors
+# Downloaded weights + vendored upstream ASASR (only used by legacy/, not the native nodes)
+ASASR/
+legacy/ASASR/
