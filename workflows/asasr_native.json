@@ -28,7 +28,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "UNETLoader"
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "flux1-dev.safetensors",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/flux1-dev.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
    },
    "widgets_values": [
     "flux1-dev.safetensors",
@@ -61,7 +68,19 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "DualCLIPLoader"
+    "Node name for S&R": "DualCLIPLoader",
+    "models": [
+     {
+      "name": "t5xxl_fp16.safetensors",
+      "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors",
+      "directory": "text_encoders"
+     },
+     {
+      "name": "clip_l.safetensors",
+      "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
    },
    "widgets_values": [
     "t5xxl_fp16.safetensors",
@@ -97,7 +116,14 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "VAELoader"
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "ae.safetensors",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/ae.safetensors",
+      "directory": "vae"
+     }
+    ]
    },
    "widgets_values": [
     "ae.safetensors"
@@ -231,7 +257,19 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "ASASRApplyConditioning"
+    "Node name for S&R": "ASASRApplyConditioning",
+    "models": [
+     {
+      "name": "ASASR/asasr_sr_lora_v2.safetensors",
+      "url": "https://huggingface.co/wafer-bob/ASASR/resolve/main/sr_lora/pytorch_lora_weights_v2.safetensors",
+      "directory": "loras"
+     },
+     {
+      "name": "ASASR/asasr_dpo_lora.safetensors",
+      "url": "https://huggingface.co/wafer-bob/ASASR/resolve/main/dpo_lora/adapter_model.safetensors",
+      "directory": "loras"
+     }
+    ]
    },
    "widgets_values": [
     "ASASR/asasr_sr_lora_v2.safetensors",
