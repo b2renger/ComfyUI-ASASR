@@ -188,15 +188,19 @@ def apply_asasr_conditioning(model, x_cond, lora, condition_scale):
 
         pe_cond = dm.pe_embedder(cond_ids)                       # [1,1,Nc,d,2,2]
 
-        # clean t=0 modulation vec — mirrors forward_orig 170-178 exactly (incl. the
-        # vector_in(zeros) bias when y is absent), only the timestep set to 0.
-        vec_cond = dm.time_in(timestep_embedding(torch.zeros_like(ts), 256).to(dtype))
+        # clean t=0 modulation vec — mirrors forward_orig 170-178 (incl. the
+        # vector_in(zeros) bias when y is absent), only t set to 0. IMPORTANT: the
+        # guidance/y tensors captured in the unet wrapper may still be on CPU (comfy
+        # moves them to device later), so force everything onto the compute device.
+        dev = img.device
+        vec_cond = dm.time_in(timestep_embedding(torch.zeros_like(ts), 256).to(dev, dtype))
         if dm.params.guidance_embed and to.get("_asasr_guid") is not None:
-            vec_cond = vec_cond + dm.guidance_in(timestep_embedding(to["_asasr_guid"], 256).to(dtype))
+            g = to["_asasr_guid"].to(dev)
+            vec_cond = vec_cond + dm.guidance_in(timestep_embedding(g, 256).to(dev, dtype))
         if dm.vector_in is not None:
             y = to.get("_asasr_y")
-            if y is None:
-                y = torch.zeros((bs, dm.params.vec_in_dim), device=img.device, dtype=dtype)
+            y = (torch.zeros((bs, dm.params.vec_in_dim), device=dev, dtype=dtype)
+                 if y is None else y.to(dev, dtype))
             vec_cond = vec_cond + dm.vector_in(y[:, :dm.params.vec_in_dim])
 
         # broadcast cond to the runtime batch (CFG etc.)

@@ -1,5 +1,5 @@
 {
- "last_node_id": 11,
+ "last_node_id": 13,
  "last_link_id": 14,
  "nodes": [
   {
@@ -172,7 +172,7 @@
    "id": 5,
    "type": "CLIPTextEncode",
    "pos": [
-    400,
+    420,
     200
    ],
    "size": [
@@ -211,7 +211,7 @@
    "id": 6,
    "type": "ASASRApplyConditioning",
    "pos": [
-    400,
+    420,
     420
    ],
    "size": [
@@ -285,8 +285,8 @@
    "id": 7,
    "type": "FluxGuidance",
    "pos": [
-    760,
-    200
+    820,
+    280
    ],
    "size": [
     300,
@@ -323,8 +323,8 @@
    "id": 8,
    "type": "KSampler",
    "pos": [
-    760,
-    340
+    820,
+    420
    ],
    "size": [
     300,
@@ -382,8 +382,8 @@
    "id": 9,
    "type": "VAEDecode",
    "pos": [
-    1120,
-    340
+    1180,
+    420
    ],
    "size": [
     300,
@@ -423,8 +423,8 @@
    "id": 10,
    "type": "ASASRColorFix",
    "pos": [
-    1120,
-    480
+    1180,
+    560
    ],
    "size": [
     300,
@@ -466,8 +466,8 @@
    "id": 11,
    "type": "SaveImage",
    "pos": [
-    1400,
-    340
+    1460,
+    420
    ],
    "size": [
     300,
@@ -497,6 +497,58 @@
    "widgets_values": [
     "ASASR"
    ]
+  },
+  {
+   "id": 12,
+   "type": "Note",
+   "pos": [
+    -700,
+    40
+   ],
+   "size": [
+    660,
+    720
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "MODEL SETUP",
+   "properties": {
+    "text": "ASASR - MODELS NEEDED (first-time setup)\nDownload each file, put it in the folder shown, keep the exact name.\nOr use the ComfyUI Download-missing-models prompt when you load this workflow.\n\n== FLUX.1-dev ==  (GATED: open the repo page, log in, click\n   Agree-and-access-repository ONCE, then the links work)\n   repo:  https://huggingface.co/black-forest-labs/FLUX.1-dev\n\n* flux1-dev.safetensors   ->  models/diffusion_models/\n  https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/flux1-dev.safetensors\n* ae.safetensors          ->  models/vae/\n  https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/ae.safetensors\n\n== Text encoders ==  (no login)\n* t5xxl_fp16.safetensors  ->  models/text_encoders/\n  https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors\n* clip_l.safetensors      ->  models/text_encoders/\n  https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors\n\n== ASASR LoRAs ==  (no login)  ->  models/loras/ASASR/   (rename on save!)\n* save as  asasr_sr_lora_v2.safetensors\n  https://huggingface.co/wafer-bob/ASASR/resolve/main/sr_lora/pytorch_lora_weights_v2.safetensors\n* save as  asasr_dpo_lora.safetensors\n  https://huggingface.co/wafer-bob/ASASR/resolve/main/dpo_lora/adapter_model.safetensors\n\nAfter adding files: click Refresh in ComfyUI (no restart needed).\n\nNO-LOGIN ALTERNATIVE for FLUX.1-dev (fp8 all-in-one, incl. CLIP+VAE,\nslightly lower quality)  ->  models/checkpoints/  + a Load-Checkpoint node:\n  https://huggingface.co/Comfy-Org/flux1-dev/resolve/main/flux1-dev-fp8.safetensors"
+   },
+   "widgets_values": [
+    "ASASR - MODELS NEEDED (first-time setup)\nDownload each file, put it in the folder shown, keep the exact name.\nOr use the ComfyUI Download-missing-models prompt when you load this workflow.\n\n== FLUX.1-dev ==  (GATED: open the repo page, log in, click\n   Agree-and-access-repository ONCE, then the links work)\n   repo:  https://huggingface.co/black-forest-labs/FLUX.1-dev\n\n* flux1-dev.safetensors   ->  models/diffusion_models/\n  https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/flux1-dev.safetensors\n* ae.safetensors          ->  models/vae/\n  https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/ae.safetensors\n\n== Text encoders ==  (no login)\n* t5xxl_fp16.safetensors  ->  models/text_encoders/\n  https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors\n* clip_l.safetensors      ->  models/text_encoders/\n  https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors\n\n== ASASR LoRAs ==  (no login)  ->  models/loras/ASASR/   (rename on save!)\n* save as  asasr_sr_lora_v2.safetensors\n  https://huggingface.co/wafer-bob/ASASR/resolve/main/sr_lora/pytorch_lora_weights_v2.safetensors\n* save as  asasr_dpo_lora.safetensors\n  https://huggingface.co/wafer-bob/ASASR/resolve/main/dpo_lora/adapter_model.safetensors\n\nAfter adding files: click Refresh in ComfyUI (no restart needed).\n\nNO-LOGIN ALTERNATIVE for FLUX.1-dev (fp8 all-in-one, incl. CLIP+VAE,\nslightly lower quality)  ->  models/checkpoints/  + a Load-Checkpoint node:\n  https://huggingface.co/Comfy-Org/flux1-dev/resolve/main/flux1-dev-fp8.safetensors"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 13,
+   "type": "Note",
+   "pos": [
+    1180,
+    40
+   ],
+   "size": [
+    380,
+    320
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "HOW IT RUNS",
+   "properties": {
+    "text": "HOW IT RUNS\n\n- Empty prompt (CLIP Text Encode text = empty)\n- Guidance ~ 3.5, 28 steps, cfg 1.0, euler\n- Output size = ASASR node width/height (512 = trained size)\n- Do NOT add a LoraLoader: the ASASR node applies the SR/DPO\n  LoRAs itself, to the condition branch only.\n- Color Fix matches output color to the low-res input.\n\nFirst run = validation: compare to ASASR/inference.py output.\nIf the SR effect looks off, tune sr_scale (0.5-1.5)."
+   },
+   "widgets_values": [
+    "HOW IT RUNS\n\n- Empty prompt (CLIP Text Encode text = empty)\n- Guidance ~ 3.5, 28 steps, cfg 1.0, euler\n- Output size = ASASR node width/height (512 = trained size)\n- Do NOT add a LoraLoader: the ASASR node applies the SR/DPO\n  LoRAs itself, to the condition branch only.\n- Color Fix matches output color to the low-res input.\n\nFirst run = validation: compare to ASASR/inference.py output.\nIf the SR effect looks off, tune sr_scale (0.5-1.5)."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
   }
  ],
  "links": [
